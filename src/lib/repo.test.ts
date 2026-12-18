@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs'
 import { describe, expect, test } from 'vitest'
 import { METHOD_IDS } from '../core/methods/index.ts'
 import { LOCALES } from '../i18n/locales.ts'
-import { REPO_BRANCH, REPO_URL, editUrl, newIssueUrl, sourcePath } from './repo.ts'
+import { REPO_BRANCH, REPO_URL, fileUrl, newIssueUrl, sourcePath } from './repo.ts'
 
 describe('sourcePath', () => {
   test('gives the text file of a method in a language, and every method has one in every language', () => {
@@ -26,9 +26,9 @@ describe('sourcePath', () => {
   })
 })
 
-describe('editUrl', () => {
-  test('opens the file for editing on the main branch', () => {
-    expect(editUrl('src/i18n/en/cfop.ts')).toBe(`${REPO_URL}/edit/${REPO_BRANCH}/src/i18n/en/cfop.ts`)
+describe('fileUrl', () => {
+  test('shows the file on the main branch, without opening it for editing', () => {
+    expect(fileUrl('src/i18n/en/cfop.ts')).toBe(`${REPO_URL}/blob/${REPO_BRANCH}/src/i18n/en/cfop.ts`)
     expect(REPO_URL).toBe('https://github.com/zougari47/cubewise')
     expect(REPO_BRANCH).toBe('main')
   })

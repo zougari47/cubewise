@@ -14,9 +14,9 @@ export function sourcePath(locale: Locale, name: string): string {
   return `src/i18n/${locale}/${name}.ts`
 }
 
-/** The address on GitHub that opens a file of the repository for editing. */
-export function editUrl(path: string): string {
-  return `${REPO_URL}/edit/${REPO_BRANCH}/${path.split('/').map(encodeURIComponent).join('/')}`
+/** The address on GitHub that shows a file of the repository. */
+export function fileUrl(path: string): string {
+  return `${REPO_URL}/blob/${REPO_BRANCH}/${path.split('/').map(encodeURIComponent).join('/')}`
 }
 
 /**
