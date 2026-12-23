@@ -50,6 +50,8 @@ For more detail:
 
 Canonical and `hreflang` links use `SITE_URL` when it is set at build time, and otherwise Vercel's production URL. Local builds leave them root-relative.
 
+The build also writes `robots.txt` and, when that address is known, `sitemap.xml`, which lists every indexed page in every language.
+
 ## Contributing
 
 - **Fix a lesson's text.** Every lesson page has a "Suggest an update" link that opens its text file on GitHub in the language you are reading.

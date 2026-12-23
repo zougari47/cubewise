@@ -24,7 +24,7 @@ Shared pieces:
 - `src/routes/`: thin route files that set the page head and render a component from `src/pages/`. They all sit under `{-$locale}/`, the optional language prefix: `/learn` is English, `/fr/learn` French, `/ar/learn` Arabic.
 - `src/components/`: shared components; `ui/` is shadcn.
 - `src/i18n/`: every piece of site text, one file per language (`en.ts`, `fr.ts`, `ar.ts`); the text of each method is in `src/i18n/<language>/<method>.ts` and joined in there, as are the two long pages with a text file of their own: `before-you-start.ts` and `solver-about.ts`, the article under the solver. `en.ts` sets the shape (`Messages`) the others must fill. `locales.ts` lists the languages and their addresses; `index.ts` loads one language per page and gives it to components (`useM`).
-- `src/lib/seo.ts`: the head tags each page uses, with its address in every language. `src/lib/pages.ts` lists every page for the build.
+- `src/lib/seo.ts`: the head tags each page uses, with its address in every language. `src/lib/pages.ts` lists every page for the build. `src/lib/sitemap.ts` makes `sitemap.xml` and `robots.txt` from that list; the build writes them out (`vite.config.ts`).
 
 ## Rules
 
